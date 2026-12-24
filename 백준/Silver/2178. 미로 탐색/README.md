@@ -1,58 +1,58 @@
 # [Silver I] 미로 탐색 - 2178 
 
-[문제 링크](https://www.acmicpc.net/problem/2178) 
+[문제 링크](https://acmicpc.net/problem/2178) 
 
 ### 성능 요약
 
-메모리: 79652 KB, 시간: 12 ms
+메모리: 14932 KB, 시간: 107 ms, 언어: Java 15
 
 ### 분류
 
-그래프 이론, 그래프 탐색, 너비 우선 탐색, 격자 그래프
+너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프
 
 ### 제출 일자
 
-2025년 7월 18일 17:08:54
+2026년 12월 24일 20:55:14
 
 ### 문제 설명
 
 <p>N×M크기의 배열로 표현되는 미로가 있다.</p>
 
 <table class="table table-bordered" style="width:18%">
-	<tbody>
-		<tr>
-			<td style="width:3%">1</td>
-			<td style="width:3%">0</td>
-			<td style="width:3%">1</td>
-			<td style="width:3%">1</td>
-			<td style="width:3%">1</td>
-			<td style="width:3%">1</td>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>0</td>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>1</td>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>1</td>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>1</td>
-		</tr>
-	</tbody>
+<tbody>
+<tr>
+<td style="width:3%">1</td>
+<td style="width:3%">0</td>
+<td style="width:3%">1</td>
+<td style="width:3%">1</td>
+<td style="width:3%">1</td>
+<td style="width:3%">1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
 </table>
 
 <p>미로에서 1은 이동할 수 있는 칸을 나타내고, 0은 이동할 수 없는 칸을 나타낸다. 이러한 미로가 주어졌을 때, (1, 1)에서 출발하여 (N, M)의 위치로 이동할 때 지나야 하는 최소의 칸 수를 구하는 프로그램을 작성하시오. 한 칸에서 다른 칸으로 이동할 때, 서로 인접한 칸으로만 이동할 수 있다.</p>
