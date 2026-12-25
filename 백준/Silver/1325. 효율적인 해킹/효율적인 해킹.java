@@ -1,5 +1,3 @@
-
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -13,20 +11,10 @@ public class Main {
     static StringTokenizer st;
 
     static int N, M;
-    static int maxHacking = Integer.MIN_VALUE;
+    static int maxHacking;
     static List<Integer>[] network;
-    static boolean[] visited;
-    static List<Computer> computers;
-
-    static class Computer {
-        int id;
-        int totalHacking;
-
-        public Computer(int id, int totalHacking) {
-            this.id = id;
-            this.totalHacking = totalHacking;
-        }
-    }
+    static int[] visited;
+    static int[] counts;
 
     public static void main(String[] args) throws IOException {
 
@@ -36,11 +24,15 @@ public class Main {
         M = Integer.parseInt(st.nextToken());
 
         network = new List[N + 1];
+        visited = new int[N + 1];
+        counts = new int[N + 1];
 
+        // 인접 리스트 초기화
         for (int i = 1; i <= N; i++) {
             network[i] = new ArrayList<>();
         }
 
+        // 해킹이 전파되는 방향으로 간선 추가
         for (int i = 0; i < M; i++) {
             st = new StringTokenizer(br.readLine());
 
@@ -50,45 +42,43 @@ public class Main {
             network[B].add(A);
         }
 
-        computers = new ArrayList<>();
-
+        // 모든 컴퓨터를 시작점으로 BFS 수행
         for (int i = 1; i <= N; i++) {
-            // 방문 배열 초기화
-            visited = new boolean[N + 1];
-
-            // 현재 컴퓨터가 해킹한 전체 컴퓨터 수
-            int totalHacking = bfs(i);
-            maxHacking = Math.max(totalHacking, maxHacking);
-            computers.add(new Computer(i, totalHacking));
+            counts[i] = bfs(i);
+            maxHacking = Math.max(maxHacking, counts[i]);
         }
 
-        for (Computer computer : computers) {
-            if (computer.totalHacking == maxHacking) {
-                sb.append(computer.id).append(" ");
+        // 최대 해킹 가능 개수를 가진 컴퓨터 탐색
+        for (int i = 1; i <= N; i++) {
+            if (counts[i] == maxHacking) {
+                sb.append(i).append(" ");
             }
         }
 
-        // 정답 출력
         System.out.print(sb);
     }
 
     public static int bfs(int start) {
+
         int result = 0;
 
         Queue<Integer> queue = new ArrayDeque<>();
 
         queue.offer(start);
-        visited[start] = true;
+        visited[start] = start;
 
         while (!queue.isEmpty()) {
             int current = queue.poll();
 
             result++;
 
-            for(int next: network[current]) {
-                if (visited[next]) continue;
+            for (int next : network[current]) {
+
+                // 현재 BFS에서 이미 방문한 컴퓨터 제외
+                if (visited[next] == start) continue;
+
+                visited[next] = start;
                 queue.offer(next);
-                visited[next] = true;
             }
         }
 
